@@ -69,6 +69,10 @@ pub struct Arguments {
     #[arg(long = "highlight", value_name = "COLOR:WORDS", value_parser = parse_highlight, help = highlight_help())]
     pub color_word: Vec<(Color, Vec<String>)>,
 
+    /// Strips incoming logs of existing color
+    #[arg(long = "decolor", env = "TSPIN_STRIP_COLOR")]
+    pub strip_color: bool,
+
     #[clap(long = "enable", value_enum, use_value_delimiter = true, hide_possible_values = true,
            help = help_with_possible_values::<Base>("Enable only the specified highlighters (disables the rest)"))]
     pub enabled: Vec<Base>,
@@ -187,6 +191,7 @@ pub struct FullConfig {
     pub source: Source,
     pub target: Target,
     pub highlighter: Highlighter,
+    pub strip_color: bool,
 }
 
 pub fn get_config() -> Result<FullConfig> {
@@ -226,6 +231,7 @@ pub fn get_config() -> Result<FullConfig> {
         source,
         target,
         highlighter,
+        strip_color: cli.strip_color,
     })
 }
 
